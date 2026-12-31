@@ -287,7 +287,9 @@ fn watch(args: &Args, interval: u64) {
 
     loop {
         let started = Instant::now();
-        let ok = tick(args, &mut last).map_err(|e| eprintln!("error: {e}")).is_ok();
+        let ok = tick(args, &mut last)
+            .map_err(|e| eprintln!("error: {e}"))
+            .is_ok();
         failures = if ok { 0 } else { (failures + 1).min(6) };
 
         // Back off on repeated failure, but never past one interval * 8.
